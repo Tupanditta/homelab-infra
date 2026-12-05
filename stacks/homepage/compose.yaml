@@ -1,0 +1,26 @@
+services:
+  socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+    container_name: socket-proxy
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1        # permitir solo leer contenedores
+      POST: 0              # prohibir cualquier acción de escritura
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [interna]
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.8.0
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.20:3000,homelab:3000
+    volumes:
+      - ./config:/app/config
+    networks: [interna]
+
+networks:
+  interna: {}

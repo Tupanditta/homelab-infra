@@ -1,0 +1,9 @@
+[Unit]
+Description=Avisar por ntfy si la CPU pasa de 55 °C
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=vigila-temperatura
+EnvironmentFile=/etc/homelab/ntfy.env
+ExecStart=/usr/local/bin/vigila-temperatura.sh

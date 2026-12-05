@@ -1,0 +1,17 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Gestión:
+    - Dockge:
+        href: http://192.168.1.20:5001
+        description: Contenedores
+        server: homelab
+        container: dockge
+- Laboratorio:
+    - Laboratorio de C:
+        href: https://homelab.<tu-tailnet>.ts.net
+        description: code-server de Lifeng
+        server: homelab
+        container: lab-lifeng
+

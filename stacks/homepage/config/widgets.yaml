@@ -1,0 +1,23 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/info-widgets/
+
+- search:
+    provider: duckduckgo
+    target: _blank
+- resources:
+    cpu: true
+    memory: true
+    disk: /app/config     # carpeta montada desde el disco del servidor
+    cputemp: true
+    tempmin: 0
+    tempmax: 100
+    units: metric         # °C
+    uptime: true
+
+- datetime:
+    text_size: xl
+    locale: es
+    format:
+      dateStyle: long
+      timeStyle: short

@@ -1,0 +1,11 @@
+[Unit]
+Description=Cargar iTCO_wdt (Ubuntu lo tiene en la lista negra)
+DefaultDependencies=no
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/modprobe iTCO_wdt
+
+[Install]
+WantedBy=sysinit.target

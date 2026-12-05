@@ -1,0 +1,6 @@
+[Unit]
+Description=Vigilar la batería: avisar de cortes de luz y apagar con poca carga
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vigila-bateria.sh

@@ -1,0 +1,14 @@
+[Unit]
+Description=Pausar el check de healthchecks.io en apagados planificados
+Wants=network-online.target
+After=network-online.target nss-lookup.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+DynamicUser=yes
+EnvironmentFile=/etc/homelab/healthchecks.env
+ExecStart=/bin/true
+ExecStop=/bin/sh -c '[ -e /run/apagado-por-bateria ] || /usr/bin/curl -fsS -m 10 --retry 2 -o /dev/null -X POST -H "X-Api-Key: ${HC_API_KEY}" https://healthchecks.io/api/v3/checks/${HC_VIVO_UUID}/pause'
+[Install]
+WantedBy=multi-user.target

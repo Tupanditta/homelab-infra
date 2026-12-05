@@ -1,0 +1,42 @@
+services:
+  beszel:
+    image: henrygd/beszel:0.21.2
+    container_name: beszel
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./beszel_data:/beszel_data
+      - ./beszel_socket:/beszel_socket
+
+  beszel-agent:
+    image: henrygd/beszel-agent:0.21.2
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host                  # necesario para ver la red y los sensores reales
+    volumes:
+      - ./beszel_agent_data:/var/lib/beszel-agent
+      - ./beszel_socket:/beszel_socket
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: http://localhost:8090
+      TOKEN: ${BESZEL_TOKEN}
+      KEY: ${BESZEL_KEY}
+      DOCKER_HOST: tcp://127.0.0.1:2375
+    depends_on: [beszel-socket-proxy]
+  beszel-socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+    container_name: beszel-socket-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2375:2375"   # solo accesible desde el propio servidor
+    environment:
+      CONTAINERS: 1   # leer contenedores
+      POST: 0         # prohibir escritura
+      EVENTS: 0
+      PING: 0
+      VERSION: 1
+      INFOR: 1
+      IMAGES: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro

@@ -1,0 +1,10 @@
+[Unit]
+Description=Ping "sigo vivo" a healthchecks.io
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/homelab/healthchecks.env
+ExecStart=/usr/bin/curl -fsS -m 10 --retry 3 -o /dev/null ${HC_VIVO_URL}

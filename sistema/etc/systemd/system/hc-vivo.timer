@@ -1,0 +1,10 @@
+[Unit]
+Description=Cada 5 minutos, avisar de que el homelab sigue vivo
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

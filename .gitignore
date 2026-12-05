@@ -1,0 +1,19 @@
+# Mejora 6, segunda barrera. recoger.sh ya solo copia lo de su lista.
+# Secretos
+.env
+*.env
+*.pass
+*.key
+*.pem
+id_*
+!*.pub
+# Copias de archivos
+*.bak
+*.orig
+# Datos
+data/
+*_data/
+*.sqlite
+*.sqlite3
+*.db
+*.img
