@@ -27,7 +27,7 @@ install -m 600 "$S/home/$USUARIO/.ssh/authorized_keys" ~/.ssh/authorized_keys
 echo "== 2. Paquetes y zona horaria"
 sudo apt-get update
 sudo apt-get -y full-upgrade
-sudo apt-get install -y htop lm-sensors smartmontools sysstat stress-ng ethtool shellcheck git curl ca-certificates
+sudo apt-get install -y htop lm-sensors smartmontools sysstat stress-ng ethtool shellcheck git curl ca-certificates kitty-terminfo
 sudo timedatectl set-timezone Europe/Madrid
 
 echo "== 3. Docker (repositorio oficial, como en la guía base B10)"
